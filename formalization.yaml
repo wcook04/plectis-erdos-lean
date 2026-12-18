@@ -1,0 +1,61 @@
+version: "v0.4"
+project:
+  name: Rational independence of least-residue totient series under dilation
+  description: >-
+    Fix integers m ≥ 3 and B ≥ 2. For each positive integer d, sum the least
+    nonnegative residues of Euler's totient φ(n) modulo m divided by B^(dn)
+    over n ≥ 1. These real numbers, together with 1, are linearly independent
+    over the rationals. The proof reduces any rational relation to finitely
+    many dilations and rules it out using isolated arithmetic pulses.
+  authors: [Will Cook]
+  responsible_maintainers: [Will Cook]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11A25"]
+sources:
+  - title: Countable dilation independence for the least-residue variant of Erdős 249
+    authors: [Will Cook]
+    type: formalization
+    relationship: adapts
+    location: https://github.com/wcook04/plectis-erdos-lean/tree/c513ed5ed17985567bf55b6a191afcc21cceb028/verification/FC249CountableIndependenceCurrent
+    license: Apache-2.0
+    note: Port of the complete Lean proof and its local dependencies to the module system.
+  - title: Erdős Problem 249
+    relationship: background
+    location: https://www.erdosproblems.com/249
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/41da78f75336804104fd93da21e3fe0b34029b6f/FormalConjectures/ErdosProblems/249.lean
+    relationship: other
+    note: The proposed variant in PR 6577 states the same theorem.
+status:
+  scope: >-
+    The proof covers all positive dilations simultaneously, with 1 at index
+    zero. It does not settle the original problem about the unreduced totient.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex]
+      framework: Lean 4 and Mathlib
+      tool_setup: AI-assisted proof development, module port and verification packaging
+  notes: Will Cook directed the work. Codex adapted the pinned development and compared the statement to Formal Conjectures.
+fidelity:
+  divergences: No known mathematical change from the cited least-residue theorem.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The earlier proof and statement were reviewed in Formal Conjectures PR 6577. That review predates this port.
+alignment:
+  namespace: Erdos249
+  statements:
+    - source: Formal Conjectures PR 6577, least-residue dilation variant
+      lean: Erdos249.erdos_249.variants.least_residue_dilation_independence
+      module: Solution
+      status: proved
+      note: The challenge and solution have the same binders, summation and conclusion.
+acknowledgements: Built with Lean, Mathlib and the Palomar project template.
