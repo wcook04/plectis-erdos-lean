@@ -1,0 +1,103 @@
+version: v0.4
+project:
+  name: "Finite rational approximations to Lambert values at powers of rational bases"
+  description: >-
+    For integers a > b > 0, put θ = log b / log a and let θ* = C₀/C₁ ≈ 0.40568302
+    be Zudilin's exact contour constant. If θ < θ*, then for every positive integer r
+    the sum ξ = ∑_{n≥1} 1/((a/b)^(rn) − 1) is irrational. For each real ν above
+    (1 − θ)/(θ* − θ), only finitely many integer pairs (p, q) with q > 0 satisfy
+    |ξ − p/q| < q^(−ν). Neither fraction needs to be reduced. The exponent bound
+    holds for every such r, although the exceptional pairs may depend on r and ν.
+    This gives a partial answer to Erdős problem 1049 and includes powers of 31/4.
+  authors: [Will Cook]
+  responsible_maintainers: [Will Cook]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11J82", "33D15"]
+sources:
+  - title: "Zudilin's Forms at Rational Bases and the Exact Normalised Hankel Order"
+    authors: [Will Cook]
+    type: paper
+    id: "https://github.com/wcook04/plectis-erdos/blob/6917e15ec4abc2623512254da93221e446eeb707/paper/1049/erdos-1049-rational-base-lambert.tex#L407-L474"
+    relationship: formalizes
+    note: >-
+      The corollary on an irrationality measure uniform over powers.
+      The proof separates every integer numerator at all sufficiently large denominators.
+    license: CC-BY-4.0
+    author_endorsement: participated
+  - title: "Heine's basic transform and a permutation group for q-harmonic series"
+    authors: [Wadim Zudilin]
+    type: paper
+    id: "doi:10.4064/aa111-2-4"
+    relationship: adapts
+    note: >-
+      The rational-base proof uses the approximation forms, thirteen intervals and
+      exponent argument of the 2004 integer-base result, especially page 162.
+    author_endorsement: not-contacted
+  - title: "On the irrationality of generalized q-logarithm"
+    authors: [Wadim Zudilin]
+    type: paper
+    id: "arXiv:1601.02688v2"
+    relationship: background
+    note: "The remark in Section 2 describes a rational-base extension with an unspecified computable constant."
+    author_endorsement: not-contacted
+  - title: "Erdős problem 1049"
+    authors: [Thomas Bloom]
+    type: other
+    id: "https://www.erdosproblems.com/1049"
+    relationship: background
+    note: "Chowla's question concerns every rational base greater than one."
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000039&version=1"
+    relationship: builds-on
+    note: >-
+      The earlier entry selects a real supremum inequality. A real supremum alone
+      does not exclude an unbounded set of approximation exponents. The theorem
+      selected here directly rules out infinitely many approximations above the
+      bound, including unreduced pairs. It does not replace the other results in that entry.
+  - id: "https://github.com/wcook04/plectis-erdos-lean/tree/d1fe386ff1d6f6ca49bbad2e8a309fea2b58cb85/verification/FC1049ContourMeasureCurrent"
+    relationship: adapts
+    note: >-
+      This snapshot includes the substantive proof modules ported to Lean 4.36.0.
+      It applies rational_base_approximation_upper to the powered base and generalizes
+      the finite numerator argument to omit the coprimality condition.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/6527#issuecomment-8149024725"
+    relationship: other
+    note: "The review of the original Formal Conjectures statement identified the boundedness gap."
+status:
+  scope: >-
+    One quantitative theorem on the strict contour. No assertion for the boundary,
+    for the base 3/2, or for the general conjecture. The only intentional placeholder
+    is the theorem in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Erdos1049.erdos_1049.variants.rational_base_contour_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: [Anthropic Claude, OpenAI Codex]
+      framework: Claude Code and OpenAI Codex
+      tool_setup: "AI-assisted development of the original Lean proof under Will Cook's direction."
+    - method: agent
+      models: [OpenAI Codex]
+      framework: OpenAI Codex
+      tool_setup: "Port to the Lean module system, stronger statement, proof adaptation, checks and submission packaging."
+fidelity:
+  divergences: >-
+    The paper states the corollary for coprime bases and uses reduced rational approximations.
+    The integer forms apply to a and b directly. The separation estimate covers all p, and
+    each bounded range of positive denominators allows only finitely many numerators.
+    Common powers preserve the logarithmic ratio. No improvement in the numerical cutoff is claimed.
+review:
+  status: unchecked
+  notes: >-
+    Earlier reviews concerned the real supremum statement. No independent human review
+    of this finite-pair formulation is claimed.

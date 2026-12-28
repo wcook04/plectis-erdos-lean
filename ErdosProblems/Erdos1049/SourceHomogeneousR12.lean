@@ -145,7 +145,7 @@ theorem X_power_dvd_cancel_constant_one (c p : ℤ[X]) (m : ℕ)
   have hcoeff : ∀ d : ℕ, d < m → p.coeff d = 0 := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
         intro hd
         have hprod : (c * p).coeff d = p.coeff d := by
           rw [coeff_mul, Finset.sum_eq_single (0, d)]

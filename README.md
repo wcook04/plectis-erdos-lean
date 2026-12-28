@@ -12,6 +12,12 @@ The bound is independent of the power. The exceptional pairs can depend on it.
   [IrrationalityExponentR11](ErdosProblems/Erdos1049/IrrationalityExponentR11.lean)
   supplies the finite set argument, including unreduced fractions.
 * [comparator.json](comparator.json) selects the single all-powers theorem.
+* [formalization.yaml](formalization.yaml) records the scope, sources, authorship
+  and relationship to the [earlier registry entry](https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000039&version=1).
+  That entry's real supremum inequality allows an unbounded set of exponents.
+  Here, the separation estimate excludes all sufficiently large denominators
+  for each exponent above the bound. For each remaining positive denominator,
+  the error inequality confines the numerator to a bounded interval.
 
 This branch is a standalone proof snapshot for
 [Formal Conjectures #6527](https://github.com/google-deepmind/formal-conjectures/pull/6527).
@@ -23,6 +29,7 @@ for the uniform measure corollary. The result leaves the general rational-base q
 With Elan installed, run
 
 ```sh
+python3 scripts/check_layout.py
 lake exe cache get
 lake build Challenge Solution
 ```

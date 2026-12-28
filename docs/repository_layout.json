@@ -1,0 +1,27 @@
+{
+  "schema": "repository_layout@2",
+  "root_files": [
+    ".gitignore", "LICENSE", "README.md", "Challenge.lean", "Solution.lean",
+    "comparator.json", "formalization.yaml", "lakefile.toml", "lake-manifest.json", "lean-toolchain"
+  ],
+  "directories": {
+    "ErdosProblems": {"purpose": "Lean dependencies of the Lambert series proof", "regular_files_only": true, "suffixes": [".lean"]},
+    ".github/workflows": {"purpose": "Build and Palomar preflight", "suffixes": [".yml"]},
+    "scripts": {"purpose": "Snapshot layout validation", "suffixes": [".py"]},
+    "docs": {"purpose": "Layout rules for this standalone proof snapshot", "suffixes": [".json"]}
+  },
+  "required_files": [
+    "LICENSE", "README.md", "lakefile.toml", "lake-manifest.json", "lean-toolchain",
+    "Challenge.lean", "Solution.lean", "comparator.json", "formalization.yaml",
+    "ErdosProblems/Erdos1049/IrrationalityExponentR11.lean",
+    "ErdosProblems/Erdos1049/PaperR17/SourceConsumers.lean",
+    "scripts/check_layout.py", "docs/repository_layout.json", ".github/workflows/check.yml"
+  ],
+  "content_routes": {
+    "README.md": ["Challenge.lean", "Solution.lean", "comparator.json", "formalization.yaml", "scripts/check_layout.py"],
+    "lakefile.toml": ["name = \"Challenge\"", "name = \"Solution\""],
+    "Solution.lean": ["public import ErdosProblems.Erdos1049.PaperR17.SourceConsumers"],
+    "Challenge.lean": ["public import Mathlib"],
+    "comparator.json": ["Erdos1049.erdos_1049.variants.rational_base_contour_measure"]
+  }
+}
