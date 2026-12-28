@@ -1,0 +1,58 @@
+name: Check the Erdős 1049 statement
+on:
+  push:
+    branches: [codex/fc6527-finite-20261228]
+permissions:
+  contents: read
+jobs:
+  statement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: wcook04/formal-conjectures
+          ref: a8d343b6a3ef4d943158ceae116e693106817858
+          persist-credentials: false
+      - name: Confirm the exact proposed revision
+        run: |
+          test "$(git rev-parse HEAD)" = a8d343b6a3ef4d943158ceae116e693106817858
+          sha256sum FormalConjectures/ErdosProblems/1049.lean
+          test -z "$(git status --porcelain)"
+      - name: Install Elan
+        run: |
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build just the changed problem, with warnings fatal
+        run: |
+          lean --version
+          lake exe cache get
+          lake --wfail build 'FormalConjectures.ErdosProblems.«1049»'
+      - name: Check that the conclusion implies boundedness for reduced pairs
+        run: |
+          cat > "$RUNNER_TEMP/TestBound.lean" <<'LEAN'
+          import FormalConjectures.ErdosProblems.«1049»
+
+          namespace Erdos1049
+          open RationalBaseContour
+
+          -- Recover the boundedness requested in review, using the former reduced-pair definition.
+          example (a b : ℕ) (hb : 0 < b) (hab : b < a) (h : ZudilinContourRegion a b)
+              (r : ℕ) (hr : 0 < r) :
+              BddAbove {ν : ℝ | {s : ℤ × ℕ | 0 < s.2 ∧ Nat.Coprime s.1.natAbs s.2 ∧
+                |paperLambert (((a : ℝ) / b) ^ r) - (s.1 : ℝ) / (s.2 : ℝ)| < (s.2 : ℝ) ^ (-ν)}.Infinite} := by
+            refine ⟨rationalBaseMeasureBound a b, ?_⟩
+            intro ν hν
+            apply le_of_not_gt
+            intro hgt
+            have hf := (erdos_1049.variants.rational_base_contour_measure a b hb hab h r hr).2 ν hgt
+            apply hν
+            apply hf.subset
+            exact fun _ hs => ⟨hs.1, hs.2.2⟩
+
+          end Erdos1049
+          LEAN
+          lake env lean "$RUNNER_TEMP/TestBound.lean"
