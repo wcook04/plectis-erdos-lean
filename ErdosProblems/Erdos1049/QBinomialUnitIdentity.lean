@@ -99,19 +99,19 @@ theorem gaussBinom_eq_zero_of_lt (q : R) : ∀ {n k : ℕ}, n < k → gaussBinom
   | n + 1, k + 1, h => by
       have h1 : n < k + 1 := Nat.lt_of_succ_lt_succ (Nat.lt_succ_of_lt h)
       have h2 : ¬ k ≤ n := Nat.not_le.mpr (Nat.lt_of_succ_lt_succ h)
-      rw [gaussBinom_succ, gaussBinom_eq_zero_of_lt q h1, if_neg h2, add_zero]
+      rw [gaussBinom_succ, gaussBinom_eq_zero_of_lt q h1, ite_eq_right h2, add_zero]
 
 theorem gaussBinom_self (q : R) : ∀ n, gaussBinom q n n = 1
   | 0 => rfl
   | n + 1 => by
       rw [gaussBinom_succ, gaussBinom_eq_zero_of_lt q (Nat.lt_succ_self n),
-        if_pos le_rfl, gaussBinom_self q n, Nat.sub_self, pow_zero, one_mul,
+        ite_eq_left le_rfl, gaussBinom_self q n, Nat.sub_self, pow_zero, one_mul,
         zero_add]
 
 theorem gaussBinom_succ_of_le (q : R) {n j : ℕ} (hj : j ≤ n) :
     gaussBinom q (n + 1) (j + 1) =
       gaussBinom q n (j + 1) + q ^ (n - j) * gaussBinom q n j := by
-  rw [gaussBinom_succ, if_pos hj]
+  rw [gaussBinom_succ, ite_eq_left hj]
 
 theorem choose_two_succ (j : ℕ) : (j + 1).choose 2 = j.choose 2 + j := by
   rw [show (j + 1).choose 2 = j.choose 1 + j.choose 2 from Nat.choose_succ_succ j 1,
@@ -283,7 +283,7 @@ theorem qPochhammer_Xpow_constantCoeff {α : ℕ} (hα : 0 < α) :
       have hne : α + n ≠ 0 := (Nat.add_pos_left hα n).ne'
       change ((1 - X ^ α * X ^ n : ℤ[X]).coeff 0) = 1
       have hpow : X ^ α * X ^ n = (X : ℤ[X]) ^ (α + n) := by rw [← pow_add]
-      rw [coeff_sub, coeff_one, hpow, coeff_X_pow, if_neg hne.symm]
+      rw [coeff_sub, coeff_one, hpow, coeff_X_pow, ite_eq_right hne.symm]
       simp
 
 /-! ## Gaussian binomial times `(q;q)_k` -/

@@ -72,7 +72,7 @@ lemma poleInterpolant_eval_node (P : K[X]) (b : ι → K) (s : Finset ι)
     (poleInterpolant P b s).eval (b i)⁻¹ = P.eval (b i)⁻¹ := by
   classical
   unfold poleInterpolant
-  rw [eval_finset_sum]
+  rw [eval_finsetSum]
   rw [sum_eq_single i]
   · simp only [eval_mul, eval_C, poleResidue]
     exact div_mul_cancel₀ _ (poleProduct_erase_eval_ne_zero b s i hi hb0 hb)
@@ -125,7 +125,7 @@ theorem simple_pole_expansion (P : K[X]) (b : ι → K) (s : Finset ι)
     rw [poleProduct_eval]
     exact prod_ne_zero_iff.mpr hz
   have he := congrArg (Polynomial.eval z) (pole_interpolation P b s hdeg hb0 hb)
-  rw [poleInterpolant, eval_finset_sum] at he
+  rw [poleInterpolant, eval_finsetSum] at he
   rw [he, sum_div]
   apply sum_congr rfl
   intro i hi

@@ -46,14 +46,14 @@ lemma primitive_root_finite_sum {K : Type*} [Field K]
     (∑ j ∈ range M, q ^ (a * j)) = if M ∣ a then (M : K) else 0 := by
   by_cases ha : M ∣ a
   · have hp := (hq.pow_eq_one_iff_dvd a).mpr ha
-    simp only [if_pos ha, pow_mul, hp, one_pow, sum_const, card_range, nsmul_eq_mul, mul_one]
+    simp only [ite_eq_left ha, pow_mul, hp, one_pow, sum_const, card_range, nsmul_eq_mul, mul_one]
   · have hp : q ^ a - 1 ≠ 0 := sub_ne_zero.mpr (fun h => ha (hq.dvd_of_pow_eq_one a h))
     have hg := finite_geometric_cleared (q ^ a) M
     have hpow : (q ^ a) ^ M = 1 := by
       rw [← pow_mul, Nat.mul_comm, pow_mul, hq.pow_eq_one, one_pow]
     rw [hpow, sub_self] at hg
     have hs := (mul_eq_zero.mp hg).resolve_left hp
-    simpa only [if_neg ha, pow_mul] using hs
+    simpa only [ite_eq_right ha, pow_mul] using hs
 
 /-- Exact discrete Fourier extraction. The radius is arbitrary in this
 algebraic identity, including zero; the subsequent norm bound assumes R>=1. -/

@@ -197,9 +197,9 @@ theorem actual_cleared_B_top_coefficient (n : ℕ) (hn : 1 ≤ n) :
     (sourceClearedB n).coeff (sourceClearedBTop n) = (-1 : ℤ) ^ (13 * n) := by
   classical
   unfold sourceClearedB
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   rw [Finset.sum_eq_single (13 * n)]
-  · rw [coeff_add, finset_sum_coeff, finset_sum_coeff]
+  · rw [coeff_add, finsetSum_coeff, finsetSum_coeff]
     have hshift : (∑ j ∈ Finset.Icc 1 (14 * n),
         (sourceShiftedASummand n (13 * n) j * sourceDQuotient n j).coeff
           (sourceClearedBTop n)) = 0 := by
@@ -218,7 +218,7 @@ theorem actual_cleared_B_top_coefficient (n : ℕ) (hn : 1 ≤ n) :
       exact (hnot (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩)).elim
   · intro s hs hne
     have hs' : s ≤ 13 * n := by have h := Finset.mem_range.mp hs; omega
-    rw [coeff_add, finset_sum_coeff, finset_sum_coeff]
+    rw [coeff_add, finsetSum_coeff, finsetSum_coeff]
     have hfirst : (∑ l ∈ Finset.Icc 1 (2 * n + s),
         (sourceASummand n s * sourceDQuotient n l).coeff (sourceClearedBTop n)) = 0 := by
       apply Finset.sum_eq_zero

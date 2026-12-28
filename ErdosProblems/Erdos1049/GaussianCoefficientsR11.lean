@@ -32,23 +32,23 @@ theorem gaussian_coefficient_bounds (n k d : ℕ) :
           · simp [coeff_one, hd]
       | succ k =>
           by_cases hk : k ≤ n
-          · rw [gaussBinom_succ, if_pos hk, coeff_add, coeff_X_pow_mul']
+          · rw [gaussBinom_succ, ite_eq_left hk, coeff_add, coeff_X_pow_mul']
             by_cases hd : n - k ≤ d
-            · rw [if_pos hd]
+            · rw [ite_eq_left hd]
               obtain ⟨ha, hA⟩ := ih (k + 1) d
               obtain ⟨hb, hB⟩ := ih k (d - (n - k))
               constructor
               · exact add_nonneg ha hb
               · rw [Nat.choose_succ_succ, Nat.cast_add]
                 linarith
-            · rw [if_neg hd, add_zero]
+            · rw [ite_eq_right hd, add_zero]
               obtain ⟨ha, hA⟩ := ih (k + 1) d
               refine ⟨ha, ?_⟩
               rw [Nat.choose_succ_succ, Nat.cast_add]
               have hb : (0 : ℤ) ≤ n.choose k := by positivity
               linarith
           · have hnk : n < k + 1 := by omega
-            rw [gaussBinom_succ, if_neg hk,
+            rw [gaussBinom_succ, ite_eq_right hk,
               gaussBinom_eq_zero_of_lt (X : ℤ[X]) hnk, add_zero, coeff_zero]
             exact ⟨le_rfl, by positivity⟩
 

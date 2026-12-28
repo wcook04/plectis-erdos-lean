@@ -169,7 +169,7 @@ lemma actual_A_earlier_bound (p : ℝ) (hp : 1 < p) (n : ℕ) :
 lemma actual_A_last_split (p : ℝ) (n : ℕ) :
     (sourceA n).eval₂ (Int.castRingHom ℝ) p = actualAEarlierSum p n +
       (sourceASummand n (13 * n)).eval₂ (Int.castRingHom ℝ) p := by
-  simp only [sourceA, eval₂_finset_sum, eval₂_add, sum_range_succ, actualAEarlierSum]
+  simp only [sourceA, eval₂_finsetSum, eval₂_add, sum_range_succ, actualAEarlierSum]
 
 lemma actualATailBound_tendsto_zero {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     Tendsto (actualATailBound q) atTop (𝓝 0) := by

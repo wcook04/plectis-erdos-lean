@@ -188,7 +188,7 @@ lemma polynomial_sum_natDegree_le {ι : Type*} (s : Finset ι)
   apply (degree_le_iff_coeff_zero _ _).2
   intro j hj
   have hj' : d < j := by exact_mod_cast hj
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   apply Finset.sum_eq_zero
   intro i hi
   exact coeff_eq_zero_of_natDegree_lt ((h i hi).trans_lt hj')
@@ -229,7 +229,7 @@ theorem actual_A_degree_and_leadingCoeff (n : ℕ) :
   have hcoeff : (sourceA n).coeff (sourceASummandDegree n (13 * n)) =
       (-1 : ℤ) ^ (13 * n) := by
     unfold sourceA
-    rw [finset_sum_coeff]
+    rw [finsetSum_coeff]
     rw [Finset.sum_eq_single (13 * n)]
     · rw [← hlast.1, coeff_natDegree, hlast.2]
     · intro s hs hne

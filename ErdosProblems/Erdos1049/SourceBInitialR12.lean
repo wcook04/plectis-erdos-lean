@@ -93,7 +93,7 @@ theorem actual_middle_channel_initial (n : ℕ) (hn : 1 ≤ n) :
     (sourceShiftedASum n n * sourceDQuotient n n).coeff (sourceM n) = 1 := by
   classical
   unfold sourceShiftedASum
-  rw [Finset.sum_mul, finset_sum_coeff, Finset.sum_eq_single 0]
+  rw [Finset.sum_mul, finsetSum_coeff, Finset.sum_eq_single 0]
   · have hform : sourceShiftedASummand n 0 n =
         (X : ℤ[X]) ^ sourceM n * sourceGaussianProduct n 0 := by
       unfold sourceShiftedASummand
@@ -140,7 +140,7 @@ theorem actual_B_initial_coefficient (n : ℕ) (hn : 1 ≤ n) :
     apply Finset.dvd_sum
     intro l hl
     exact dvd_mul_of_dvd_left (sourceASummand_strict_monomial n s hn) _
-  rw [hfirst, zero_add, finset_sum_coeff, Finset.sum_eq_single n]
+  rw [hfirst, zero_add, finsetSum_coeff, Finset.sum_eq_single n]
   · exact actual_middle_channel_initial n hn
   · intro j hj hjn
     apply coefficient_zero_of_X_power_dvd

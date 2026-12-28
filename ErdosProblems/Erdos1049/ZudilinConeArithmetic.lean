@@ -279,7 +279,7 @@ theorem homEval_isCoprime_left_of_const_unit
     (hconst : P.coeff 0 = 1 ∨ P.coeff 0 = -1) :
     IsCoprime (homEval a b W P) (a : ℤ) := by
   rw [isCoprime_comm]
-  apply (ZMod.coe_int_isUnit_iff_isCoprime (homEval a b W P) a).mp
+  apply (ZMod.isUnit_intCast_iff_isCoprime (homEval a b W P) a).mp
   rw [homEval_mod_left]
   have hb : IsUnit (b : ZMod a) :=
     (ZMod.isUnit_iff_coprime b a).2 hab.symm
@@ -295,7 +295,7 @@ theorem homEval_isCoprime_right_of_top_unit
     (htop : P.coeff W = 1 ∨ P.coeff W = -1) :
     IsCoprime (homEval a b W P) (b : ℤ) := by
   rw [isCoprime_comm]
-  apply (ZMod.coe_int_isUnit_iff_isCoprime (homEval a b W P) b).mp
+  apply (ZMod.isUnit_intCast_iff_isCoprime (homEval a b W P) b).mp
   rw [homEval_mod_right]
   have ha : IsUnit (a : ZMod b) :=
     (ZMod.isUnit_iff_coprime a b).2 hab

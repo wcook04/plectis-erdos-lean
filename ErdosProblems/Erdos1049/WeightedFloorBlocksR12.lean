@@ -96,9 +96,9 @@ theorem actual_sourceWeight_indicator (n l : ℕ) :
     exact (omegaWeight_fract _).symm
   rw [hw]
   by_cases hs : PaperR7.InOmegaSupport (Int.fract ((n : ℝ) / l))
-  · rw [if_pos hs]
+  · rw [ite_eq_left hs]
     exact hi.2.mpr hs
-  · rw [if_neg hs]
+  · rw [ite_eq_right hs]
     rcases hi.1 with h | h
     · exact h
     · exact (hs (hi.2.mp h)).elim

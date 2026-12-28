@@ -81,7 +81,7 @@ theorem source_first_carry_geometry (n ell : ℕ) (hell : 0 < ell)
   refine ⟨hfirst, hsecond, ?_⟩
   have hm := source_add_mod 12 2 n ell
   norm_num only at hm
-  rw [if_neg (not_lt.mpr hfirst)] at hm
+  rw [ite_eq_right (not_lt.mpr hfirst)] at hm
   omega
 
 /-- Second carry after excluding the first: a+r=v and the local window
@@ -108,8 +108,8 @@ theorem source_second_carry_geometry (n ell : ℕ) (hell : 0 < ell)
   have hm13 := source_add_mod 12 1 n ell
   have hm14 := source_add_mod 13 1 n ell
   norm_num only [one_mul] at hm13 hm14
-  rw [if_pos hlow, Nat.sub_zero] at hm13
-  rw [if_neg (not_lt.mpr hcarry)] at hm14
+  rw [ite_eq_left hlow, Nat.sub_zero] at hm13
+  rw [ite_eq_right (not_lt.mpr hcarry)] at hm14
   exact ⟨hm13.symm, hcarry, hncarry, by omega⟩
 
 /-- All wrapped residues in the second carry have a zero first Gaussian. -/

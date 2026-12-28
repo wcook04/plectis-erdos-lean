@@ -258,7 +258,7 @@ lemma weighted_indicator_blocksR16 (n l : ℕ) (hl : 1 ≤ l) :
   by_cases hex : ∃ uv ∈ sourceIntervals,
       (uv.1 : ℝ) ≤ Int.fract ((n : ℝ)/l) ∧
         Int.fract ((n : ℝ)/l) < (uv.2 : ℝ)
-  · rw [if_pos hex]
+  · rw [ite_eq_left hex]
     obtain ⟨uv, huv, hx⟩ := hex
     obtain ⟨hu, huv', hv⟩ := sourceIntervals_bounds uv huv
     obtain ⟨k, hk, hblock⟩ := (fract_block_natR16 n l hl _ _ hu huv' hv).1 hx
@@ -272,7 +272,7 @@ lemma weighted_indicator_blocksR16 (n l : ℕ) (hl : 1 ≤ l) :
         · intro wx hwx hne
           apply sum_eq_zero
           intro j hj
-          apply if_neg
+          apply ite_eq_right
           intro hb
           obtain ⟨ha, hab, hb1⟩ := sourceIntervals_bounds wx hwx
           have hxx := (fract_block_natR16 n l hl _ _ ha hab hb1).2 ⟨j, hj, hb⟩
@@ -282,17 +282,17 @@ lemma weighted_indicator_blocksR16 (n l : ℕ) (hl : 1 ≤ l) :
         rw [sum_eq_single k]
         · simp [hblock]
         · intro j hj hjk
-          apply if_neg
+          apply ite_eq_right
           intro hb
           exact hjk (block_index_uniqueR16 n l j k hl _ _ _ _ hu huv' hv hu huv' hv hb hblock)
         · intro hn; exact (hn hk).elim
-  · rw [if_neg hex]
+  · rw [ite_eq_right hex]
     symm
     apply sum_eq_zero
     intro uv huv
     apply sum_eq_zero
     intro k hk
-    apply if_neg
+    apply ite_eq_right
     intro hb
     obtain ⟨hu, huv', hv⟩ := sourceIntervals_bounds uv huv
     exact hex ⟨uv, huv, (fract_block_natR16 n l hl _ _ hu huv' hv).2 ⟨k, hk, hb⟩⟩

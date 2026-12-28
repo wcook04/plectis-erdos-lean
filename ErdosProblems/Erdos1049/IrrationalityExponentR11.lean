@@ -92,7 +92,7 @@ theorem approximations_escape_denominators {ξ ν : ℝ}
     (h : (reducedApproximationPairs ξ ν).Infinite) (Q : ℕ) :
     ∃ r ∈ reducedApproximationPairs ξ ν, Q ≤ r.2 := by
   by_contra hn
-  push_neg at hn
+  push Not at hn
   have hs : reducedApproximationPairs ξ ν ⊆
       {r : ℤ × ℕ | r ∈ reducedApproximationPairs ξ ν ∧ r.2 < Q} := by
     intro r hr

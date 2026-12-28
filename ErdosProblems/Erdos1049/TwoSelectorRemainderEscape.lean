@@ -2,7 +2,7 @@ module
 
 public import ErdosProblems.Erdos1049.BezoutPluckerJets
 public import Mathlib.Algebra.Order.Ring.Abs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 @[expose] public section

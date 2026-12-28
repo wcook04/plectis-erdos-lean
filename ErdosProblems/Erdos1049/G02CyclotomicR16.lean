@@ -139,7 +139,7 @@ theorem cyclotomic_real_moebiusR16 (p : ℝ) (hp : 1 < p) (l : ℕ) (hl : 0 < l)
       (fun d hd => ?_) l hl
   have he := congrArg (Polynomial.eval₂ (Int.castRingHom ℝ) p)
     (Polynomial.prod_cyclotomic_eq_X_pow_sub_one hd ℤ)
-  simpa only [cyclotomicEvalR16, eval₂_finset_prod, eval₂_sub, eval₂_pow, eval₂_X,
+  simpa only [cyclotomicEvalR16, eval₂_finsetProd, eval₂_sub, eval₂_pow, eval₂_X,
     eval₂_one] using he
 
 lemma power_sub_one_posR16 (p : ℝ) (hp : 1 < p) (d : ℕ) (hd : 0 < d) :
