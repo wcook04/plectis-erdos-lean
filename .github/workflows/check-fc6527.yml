@@ -1,4 +1,4 @@
-name: Check the Erdős 1049 statement
+name: Check the proof against the Formal Conjectures declaration
 on:
   push:
     branches: [codex/fc6527-finite-20261228]
@@ -26,33 +26,41 @@ jobs:
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build just the changed problem, with warnings fatal
+      - name: Build the changed module with its original imports and linter settings
         run: |
           lean --version
           lake exe cache get
           lake --wfail build 'FormalConjectures.ErdosProblems.«1049»'
-      - name: Check that the conclusion implies boundedness for reduced pairs
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: wcook04/plectis-erdos-lean
+          ref: 99eb7ebac9bf6d1c25496c0101bbaccd1f79d518
+          path: proof
+          persist-credentials: false
+      - name: Compile the proof dependencies with the FC toolchain and Mathlib
         run: |
-          cat > "$RUNNER_TEMP/TestBound.lean" <<'LEAN'
-          import FormalConjectures.ErdosProblems.«1049»
-
-          namespace Erdos1049
-          open RationalBaseContour
-
-          -- Recover the boundedness requested in review, using the former reduced-pair definition.
-          example (a b : ℕ) (hb : 0 < b) (hab : b < a) (h : ZudilinContourRegion a b)
-              (r : ℕ) (hr : 0 < r) :
-              BddAbove {ν : ℝ | {s : ℤ × ℕ | 0 < s.2 ∧ Nat.Coprime s.1.natAbs s.2 ∧
-                |paperLambert (((a : ℝ) / b) ^ r) - (s.1 : ℝ) / (s.2 : ℝ)| < (s.2 : ℝ) ^ (-ν)}.Infinite} := by
-            refine ⟨rationalBaseMeasureBound a b, ?_⟩
-            intro ν hν
-            apply le_of_not_gt
-            intro hgt
-            have hf := (erdos_1049.variants.rational_base_contour_measure a b hb hab h r hr).2 ν hgt
-            apply hν
-            apply hf.subset
-            exact fun _ hs => ⟨hs.1, hs.2.2⟩
-
-          end Erdos1049
-          LEAN
-          lake env lean "$RUNNER_TEMP/TestBound.lean"
+          test "$(git -C proof rev-parse HEAD)" = 99eb7ebac9bf6d1c25496c0101bbaccd1f79d518
+          cmp lean-toolchain proof/lean-toolchain
+          mkdir proof/.lake
+          ln -s "$PWD/.lake/packages" proof/.lake/packages
+          (cd proof && lake build ErdosProblems.Erdos1049.PaperR17.SourceConsumers)
+      - name: Prove the exact FC statement in a temporary copy
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          fc=Path("FormalConjectures/ErdosProblems/1049.lean").read_text()
+          solution=Path("proof/Solution.lean").read_text()
+          decl="theorem erdos_1049.variants.rational_base_contour_measure"
+          lhs=lambda s:s.split(decl,1)[1].split(':= by',1)[0]
+          assert lhs(fc)==lhs(solution)
+          imports="public import FormalConjecturesUtil"
+          source="public import ErdosProblems.Erdos1049.PaperR17.SourceConsumers"
+          start=fc.index(':= by',fc.index(decl))
+          assert fc[start:].strip()==":= by\n  sorry\n\nend Erdos1049"
+          new=fc[:start].replace(imports,imports+'\n'+source)+solution[solution.index(':= by',solution.index(decl)):]
+          Path('Verified.lean').write_text(new)
+          PY
+          export LEAN_PATH="$PWD/proof/.lake/build/lib/lean"
+          lake env lean Verified.lean | tee "$RUNNER_TEMP/checked"
+          tr -d '[:space:]' < "$RUNNER_TEMP/checked" | grep -F "Erdos1049.erdos_1049.variants.rational_base_contour_measure'dependsonaxioms:[propext,Classical.choice,Quot.sound]"
