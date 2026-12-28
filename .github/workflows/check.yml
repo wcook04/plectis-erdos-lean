@@ -1,0 +1,24 @@
+name: Check Lambert measure
+on:
+  push:
+    branches: [palomar/fc6527-finite-approximations]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v4.2.1/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the proof and report axioms
+        run: |
+          lean --version
+          lake exe cache get
+          lake build Challenge Solution

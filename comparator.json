@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos1049.erdos_1049.variants.rational_base_contour_measure"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
